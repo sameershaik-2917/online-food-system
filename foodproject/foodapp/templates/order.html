@@ -1,0 +1,149 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Success</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .success-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 400px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .success-icon {
+            font-size: 70px;
+            color: green;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #ff4d4d;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e63939;
+        }
+
+        /* ── Toast Notification ── */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 9999;
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.hide {
+            opacity: 0;
+            transform: translateX(60px);
+        }
+
+        .toast-icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Toast Alert -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">✔</span>
+        <span>Your order has been placed! Thank you 🎉</span>
+    </div>
+
+    <!-- Success Card -->
+    <div class="success-box">
+
+        <div class="success-icon">✔</div>
+
+        <h1>Order Placed Successfully</h1>
+
+        <p>
+            Your food order has been placed successfully.
+            Our delivery partner will reach you soon.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn">Back To Home</a>
+
+    </div>
+
+    <!-- Toast Script -->
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            const toast = document.getElementById('toast');
+
+            // Show toast after 300ms
+            setTimeout(function () {
+                toast.classList.add('show');
+            }, 300);
+
+            // Hide toast after 3.5 seconds
+            setTimeout(function () {
+                toast.classList.remove('show');
+                toast.classList.add('hide');
+            }, 3500);
+        });
+    </script>
+
+</body>
+
+</html>

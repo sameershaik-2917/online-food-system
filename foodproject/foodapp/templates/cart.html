@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Your Cart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #111;
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .cart-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #FFD700;
+        }
+
+        .cart-item {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .cart-item-info h2 {
+            font-size: 18px;
+            text-transform: capitalize;
+            margin-bottom: 6px;
+        }
+
+        .cart-item-info p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: #FFD700;
+            color: #111;
+            border: none;
+            border-radius: 6px;
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: #e6c200;
+        }
+
+        .qty-number {
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .remove-btn:hover {
+            background: #e63939;
+        }
+
+        .item-subtotal {
+            font-size: 15px;
+            font-weight: bold;
+            color: #FFD700;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            margin-top: 60px;
+        }
+
+        .empty-cart a {
+            color: #FFD700;
+            text-decoration: none;
+        }
+
+        .cart-total-section {
+            background: #1e1e1e;
+            border: 1px solid #444;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .cart-total-section h2 {
+            font-size: 22px;
+            color: white;
+        }
+
+        .cart-total-section h2 span {
+            color: #FFD700;
+        }
+
+        .order-now-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #FFD700;
+            color: #111;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .order-now-btn:hover {
+            background: #e6c200;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cart-wrapper">
+
+        <h1>🛒 Your Cart</h1>
+
+        {% if cart_items %}
+
+            {% for item in cart_items %}
+            <div class="cart-item">
+
+                <div class="cart-item-info">
+                    <h2>{{ item.food.name }}</h2>
+                    <p>Price : ₹{{ item.food.price }}</p>
+                </div>
+
+                <div class="cart-item-controls">
+                    <a href="/decrease/{{ item.id }}/" class="qty-btn">−</a>
+                    <span class="qty-number">{{ item.quantity }}</span>
+                    <a href="/increase/{{ item.id }}/" class="qty-btn">+</a>
+                </div>
+
+                <div class="item-subtotal">
+                    ₹{{ item.food.price | floatformat:2 }}
+                </div>
+
+                <a href="/remove/{{ item.id }}/" class="remove-btn">Remove</a>
+
+            </div>
+            {% endfor %}
+
+            <div class="cart-total-section">
+                <h2>Total : <span>₹{{ total }}</span></h2>
+                <a href="/order-now/" class="order-now-btn">Order Now</a>
+            </div>
+
+        {% else %}
+            <div class="empty-cart">
+                <p>Your cart is empty.</p>
+                <br>
+                <a href="/">← Back to Menu</a>
+            </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
